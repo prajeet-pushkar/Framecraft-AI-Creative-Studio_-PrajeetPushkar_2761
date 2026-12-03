@@ -1,20 +1,9 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+Framecraft: Full-Stack AI Creative Studio
 
-# Run and deploy your AI Studio app
+Framecraft is a full-stack, layer-based AI creative studio built to design professional thumbnails, posters, and advertisements without the common limitations of standard AI image generators. Traditional text-to-image tools often bake garbled, misspelled typography directly into flattened images, making post-generation editing nearly impossible. Framecraft solves this by decoupling background artwork from foreground design elements through a two-stage AI pipeline.   
 
-This contains everything you need to run your app locally.
+In Stage 1, Google Gemini (@google/genai) acts as an AI Art Director—expanding brief user prompts into structured JSON creative briefs containing copy, color palettes, layout geometry, brand logo retrieval, and vision-based lighting cues. 
 
-View your app in AI Studio: https://ai.studio/apps/f205dcb9-5e1a-4832-b9b3-8bcf74cde7b0
+In Stage 2, open diffusion models (FLUX.1 Schnell, FLUX.1 Dev, and Stable Diffusion 3.5 Large Turbo) generate photorealistic background scenes with intentional negative space. Users can then freely manipulate independent text, vector, image, and logo layers inside an interactive HTML5 Canvas editor featuring drag-and-drop snapping, undo/redo, version history, and background-only artwork remixing.   
 
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+Engineered with React 19, TypeScript, Vite, Tailwind CSS v4, and a same-origin Node.js/Express backend, Framecraft keeps API keys secure server-side and eliminates CORS issues via Base64 image proxying. To ensure uninterrupted free-tier reliability, the backend implements a 4-tier fallback chain across Hugging Face Inference API, ZeroGPU Spaces, AI Horde, and clean brand backdrops, while IndexedDB auto-saves projects locally for high-resolution PNG/JPG export.  
